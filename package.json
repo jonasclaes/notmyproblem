@@ -14,33 +14,33 @@
 		"generate": "drizzle-kit generate"
 	},
 	"devDependencies": {
-		"@cloudflare/workers-types": "^4.20260530.1",
+		"@cloudflare/workers-types": "^5.20261229.1",
 		"@eslint/js": "^10.0.1",
 		"@lucide/svelte": "^1.98.0",
-		"@sveltejs/adapter-cloudflare": "^7.2.8",
-		"@sveltejs/kit": "^2.61.1",
-		"@sveltejs/vite-plugin-svelte": "^7.1.2",
-		"@tailwindcss/vite": "^4.3.0",
-		"@types/node": "^25.9.1",
-		"daisyui": "^5.5.20",
-		"drizzle-kit": "^0.31.10",
-		"eslint": "^10.4.1",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-svelte": "^3.19.0",
-		"globals": "^17.6.0",
-		"prettier": "^3.8.3",
-		"prettier-plugin-svelte": "^4.0.1",
-		"svelte": "^5.56.0",
-		"svelte-check": "^4.4.8",
-		"tailwindcss": "^4.3.0",
+		"@sveltejs/adapter-cloudflare": "^7.2.10",
+		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.12",
+		"daisyui": "^5.8.3",
+		"drizzle-kit": "^0.31.11",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.3.0",
+		"eslint-plugin-svelte": "^3.26.0",
+		"globals": "^17.15.1",
+		"prettier": "^3.10.3",
+		"prettier-plugin-svelte": "^4.2.0",
+		"svelte": "^5.64.0",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.60.0",
-		"vite": "^8.0.14",
-		"wrangler": "^4.95.0"
+		"typescript-eslint": "^8.79.0",
+		"vite": "^8.4.6",
+		"wrangler": "^4.177.0"
 	},
 	"type": "module",
 	"dependencies": {
-		"drizzle-orm": "^0.45.2"
+		"drizzle-orm": "^0.45.4"
 	},
-	"packageManager": "pnpm@11.5.0+sha512.dbfcc4f81cf48597afd4bc391ffdf12c11f1a9fb83a395bfa6b0a2d9cc2fd8ffebafdb1ccbd529632153f793904c2615b7f09fe1a345473fd1c35845172a8eb1"
+	"packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
 }
