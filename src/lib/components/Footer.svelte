@@ -4,16 +4,20 @@
 			A project by <a
 				href="https://jonasclaes.be/?utm_source=notmyproblem.cloud&utm_medium=referral&utm_campaign=site_referral&utm_content=footer"
 				target="_blank"
-				class="text-blue-400">Jonas Claes</a
-			>.
+				class="text-blue-400"
+			>
+				Jonas Claes
+			</a>.
 		</p>
 		<p>Inspired by Martijn Degrève.</p>
 		<p>
 			Check out the code over at <a
 				href="https://github.com/jonasclaes/notmyproblem"
 				target="_blank"
-				class="text-blue-400">jonasclaes/notmyproblem</a
-			>.
+				class="text-blue-400"
+			>
+				jonasclaes/notmyproblem
+			</a>.
 		</p>
 		<p>Copyright © {new Date().getFullYear()}</p>
 	</aside>
