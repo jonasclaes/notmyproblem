@@ -46,7 +46,9 @@
 	<link rel="canonical" href="https://notmyproblem.cloud" />
 
 	<!-- Open Graph tags for social media sharing -->
+
 	<meta property="og:title" content="NotMyProblem - AI-Powered Excuse Generator" />
+
 	<meta
 		property="og:description"
 		content="Let AI help you humorously explain why it's not your problem. Visit NotMyProblem.cloud for endless excuses!"
@@ -56,7 +58,9 @@
 
 	<!-- Twitter Card tags -->
 	<meta name="twitter:card" content="summary" />
+
 	<meta name="twitter:title" content="NotMyProblem - AI-Powered Excuse Generator" />
+
 	<meta
 		name="twitter:description"
 		content="Generate hilarious, AI-powered reasons why something isn't your problem. Dodge responsibility with style!"
@@ -70,12 +74,10 @@
 				<h1 class="text-5xl font-bold">NotMyProblem</h1>
 				<p class="pt-6">
 					This description is really not my problem. Figure it out yourself. Want to see the 1000+
-					reasons others got before you? Go check the <a
-						href={resolve('/reasons')}
-						class="text-blue-500"
-					>
-						history
-					</a> page!
+					reasons others got before you? Go check the
+
+					<a href={resolve('/reasons')} class="text-blue-500">history</a>
+					page!
 				</p>
 				<div class="pt-6">
 					<button
@@ -90,9 +92,9 @@
 					</button>
 				</div>
 				<p class="font-mono pt-24">
-					Try out the API at <a href={resolve('/api/v1/notmyproblem')} class="text-blue-500">
-						/api/v1/notmyproblem
-					</a>
+					Try out the API at
+
+					<a href={resolve('/api/v1/notmyproblem')} class="text-blue-500">/api/v1/notmyproblem</a>
 				</p>
 			</div>
 		</div>

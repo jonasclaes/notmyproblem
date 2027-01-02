@@ -1,9 +1,9 @@
 <script lang="ts">
 	import '../app.css';
-	import Shell from '$lib/components/Shell.svelte';
-	import Header from '$lib/components/Header.svelte';
-	import Footer from '$lib/components/Footer.svelte';
-	import type { MenuItem } from '$lib/components/menu';
+	import Shell from '#lib/components/Shell.svelte';
+	import Header from '#lib/components/Header.svelte';
+	import Footer from '#lib/components/Footer.svelte';
+	import type { MenuItem } from '#lib/components/menu.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();

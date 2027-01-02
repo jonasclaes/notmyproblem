@@ -21,3 +21,6 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 /.wrangler
+
+# Cloudflare build output, local state and generated types
+.cloudflare/

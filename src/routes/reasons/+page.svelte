@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import NotMyProblemCard from '$lib/components/NotMyProblemCard.svelte';
+	import NotMyProblemCard from '#lib/components/NotMyProblemCard.svelte';
 	import { onMount } from 'svelte';
 	import { SvelteURL } from 'svelte/reactivity';
 
@@ -26,7 +26,7 @@
 
 		try {
 			moreResultsLoading = true;
-			const url = new SvelteURL(page.url);
+			const url = new SvelteURL(page.url.href);
 			url.pathname = resolve('/api/v1/reasons');
 			url.searchParams.set('limit', '25');
 			if (cursor) url.searchParams.set('cursor', cursor.toString());
@@ -92,7 +92,9 @@
 	<link rel="canonical" href="https://notmyproblem.cloud/reasons" />
 
 	<!-- Open Graph tags for social media sharing -->
+
 	<meta property="og:title" content="NotMyProblem | AI Excuse Archive" />
+
 	<meta
 		property="og:description"
 		content="Dive into our treasure trove of AI-generated excuses. Browse, laugh, and find the perfect reason why it's absolutely not your problem!"
@@ -102,7 +104,9 @@
 
 	<!-- Twitter Card tags -->
 	<meta name="twitter:card" content="summary" />
+
 	<meta name="twitter:title" content="NotMyProblem | AI-Generated Excuse Archive" />
+
 	<meta
 		name="twitter:description"
 		content="Explore our vast collection of AI-crafted excuses. Find the ultimate reason why it's not your responsibility!"

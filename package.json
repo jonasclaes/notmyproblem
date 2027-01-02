@@ -4,24 +4,25 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"preview": "npm run build && wrangler pages dev",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"deploy": "npm run build && wrangler pages deploy",
-		"cf-typegen": "wrangler types && mv worker-configuration.d.ts src/",
+		"preview": "vite build && vite preview",
+		"check": "cf workers types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "cf workers types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"deploy": "cf deploy",
+		"cf-typegen": "cf workers types",
+		"db:migrate": "cf d1 migrations apply 90ce4425-62d9-4945-b705-94150e3fc68c --dir src/lib/server/db/migrations --table __drizzle_migrations",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"generate": "drizzle-kit generate"
 	},
 	"devDependencies": {
-		"@cloudflare/workers-types": "^5.20261229.1",
 		"@eslint/js": "^10.0.1",
 		"@lucide/svelte": "^1.98.0",
-		"@sveltejs/adapter-cloudflare": "^7.2.10",
-		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/adapter-cloudflare": "^10.1.0",
+		"@sveltejs/kit": "^3.7.1",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.12",
+		"cf": "^1.4.0",
 		"daisyui": "^5.8.3",
 		"drizzle-kit": "^0.31.11",
 		"eslint": "^10.17.0",
@@ -35,12 +36,14 @@
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.79.0",
-		"vite": "^8.4.6",
-		"wrangler": "^4.177.0"
+		"vite": "^8.4.6"
 	},
 	"type": "module",
 	"dependencies": {
 		"drizzle-orm": "^0.45.4"
 	},
-	"packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
+	"packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	}
 }
