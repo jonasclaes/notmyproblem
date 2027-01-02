@@ -46,6 +46,8 @@ Before getting started, make sure you have:
    pnpm run db:migrate --local
    ```
 
+   Local data now lives in `.cloudflare/state`. An older checkout keeps its data in `.wrangler/state`, which is no longer read.
+
 4. **Run the Development Server**:
 
    ```bash
