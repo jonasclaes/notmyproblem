@@ -1,11 +1,15 @@
 <script lang="ts">
-	export let notMyProblem: { id: number; status: string; reason: string };
-	export let link = false;
+	import { resolve } from '$app/paths';
+
+	let {
+		notMyProblem,
+		link = false
+	}: { notMyProblem: { id: number; status: string; reason: string }; link?: boolean } = $props();
 </script>
 
 {#if link}
 	<a
-		href="/reasons/{notMyProblem.id}"
+		href={resolve('/reasons/[id]', { id: String(notMyProblem.id) })}
 		class="card bg-base-100 shadow-xl text-wrap hover:scale-105 transition-all duration-300"
 	>
 		<div class="card-body">

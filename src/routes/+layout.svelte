@@ -3,8 +3,12 @@
 	import Shell from '$lib/components/Shell.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import type { MenuItem } from '$lib/components/menu';
+	import type { LayoutProps } from './$types';
 
-	const menuItems: { href: string; text: string }[] = [
+	let { children }: LayoutProps = $props();
+
+	const menuItems: MenuItem[] = [
 		{ href: '/', text: 'Home' },
 		{ href: '/reasons', text: 'History' }
 	];
@@ -23,7 +27,7 @@
 		<Header />
 
 		<main>
-			<slot />
+			{@render children()}
 		</main>
 
 		<Footer />

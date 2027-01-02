@@ -15,15 +15,12 @@
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^4.20260530.1",
-		"@fontsource/fira-mono": "^5.2.7",
-		"@libsql/client": "^0.18.0",
-		"@neoconfetti/svelte": "^2.2.2",
-		"@sveltejs/adapter-auto": "^7.0.1",
+		"@eslint/js": "^10.0.1",
+		"@lucide/svelte": "^1.98.0",
 		"@sveltejs/adapter-cloudflare": "^7.2.8",
 		"@sveltejs/kit": "^2.61.1",
 		"@sveltejs/vite-plugin-svelte": "^7.1.2",
 		"@tailwindcss/vite": "^4.3.0",
-		"@types/eslint": "^9.6.1",
 		"@types/node": "^25.9.1",
 		"daisyui": "^5.5.20",
 		"drizzle-kit": "^0.31.10",
@@ -43,8 +40,7 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"drizzle-orm": "^0.45.2",
-		"lucide-svelte": "^1.0.1"
+		"drizzle-orm": "^0.45.2"
 	},
 	"packageManager": "pnpm@11.5.0+sha512.dbfcc4f81cf48597afd4bc391ffdf12c11f1a9fb83a395bfa6b0a2d9cc2fd8ffebafdb1ccbd529632153f793904c2615b7f09fe1a345473fd1c35845172a8eb1"
 }
