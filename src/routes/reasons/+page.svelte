@@ -1,15 +1,16 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import NotMyProblemCard from '$lib/components/NotMyProblemCard.svelte';
 	import { onMount } from 'svelte';
-	import { get, writable } from 'svelte/store';
+	import { SvelteURL } from 'svelte/reactivity';
 
-	let errorDialog: HTMLDialogElement;
-	let moreResultsLoading = false;
-	const reasons = writable<{ id: number; status: string; reason: string }[]>([]);
-	let moreReasonsAvailable = true;
+	let errorDialog = $state<HTMLDialogElement>();
+	let moreResultsLoading = $state(false);
+	let reasons = $state<{ id: number; status: string; reason: string }[]>([]);
+	let moreReasonsAvailable = $state(true);
 
-	let observerTarget: HTMLDivElement;
+	let observerTarget = $state<HTMLDivElement>();
 
 	const toTitleCase = (text: string): string => {
 		const firstPart = text.slice(0, 1);
@@ -21,12 +22,12 @@
 		if (moreResultsLoading) return;
 
 		let cursor = undefined;
-		if ($reasons.length > 0) cursor = $reasons[$reasons.length - 1].id;
+		if (reasons.length > 0) cursor = reasons[reasons.length - 1].id;
 
 		try {
 			moreResultsLoading = true;
-			const url = new URL($page.url);
-			url.pathname = '/api/v1/reasons';
+			const url = new SvelteURL(page.url);
+			url.pathname = resolve('/api/v1/reasons');
 			url.searchParams.set('limit', '25');
 			if (cursor) url.searchParams.set('cursor', cursor.toString());
 
@@ -42,12 +43,10 @@
 
 			if (body.size !== body.limit) moreReasonsAvailable = false;
 
-			reasons.update((value) => {
-				return [...value, ...body.data.map((obj) => ({ ...obj, reason: toTitleCase(obj.reason) }))];
-			});
+			reasons.push(...body.data.map((obj) => ({ ...obj, reason: toTitleCase(obj.reason) })));
 		} catch (error) {
 			console.error(error);
-			errorDialog.showModal();
+			errorDialog?.showModal();
 		} finally {
 			moreResultsLoading = false;
 		}
@@ -132,7 +131,7 @@
 	</div>
 	<div class="p-4 bg-base-200">
 		<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-			{#each $reasons as reason}
+			{#each reasons as reason (reason.id)}
 				<NotMyProblemCard notMyProblem={reason} link />
 			{/each}
 		</div>
@@ -143,7 +142,7 @@
 			{#if moreReasonsAvailable}
 				<button
 					class="btn btn-primary text-neutral-100 px-12 plausible-event-name=More+Reasons+Clicks"
-					on:click={() => fetchReasons()}
+					onclick={() => fetchReasons()}
 				>
 					{#if moreResultsLoading}
 						<span class="loading loading-spinner loading-md"></span>

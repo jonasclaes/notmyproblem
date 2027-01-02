@@ -1,8 +1,10 @@
 <script lang="ts">
-	let errorDialog: HTMLDialogElement;
-	let dialog: HTMLDialogElement;
-	let dialogReason = '';
-	let dialogReasonLoading = false;
+	import { resolve } from '$app/paths';
+
+	let errorDialog = $state<HTMLDialogElement>();
+	let dialog = $state<HTMLDialogElement>();
+	let dialogReason = $state('');
+	let dialogReasonLoading = $state(false);
 
 	const toTitleCase = (text: string): string => {
 		const firstPart = text.slice(0, 1);
@@ -14,17 +16,17 @@
 		if (dialogReasonLoading) return;
 		try {
 			dialogReasonLoading = true;
-			const response = await fetch('/api/v1/notmyproblem');
+			const response = await fetch(resolve('/api/v1/notmyproblem'));
 
 			if (response.status !== 201) throw new Error(await response.text());
 
 			const body: { data: { reason: string } } = await response.json();
 
 			dialogReason = `${toTitleCase(body.data.reason)}`;
-			dialog.showModal();
+			dialog?.showModal();
 		} catch (error) {
 			console.error(error);
-			errorDialog.showModal();
+			errorDialog?.showModal();
 		} finally {
 			dialogReasonLoading = false;
 		}
@@ -68,14 +70,17 @@
 				<h1 class="text-5xl font-bold">NotMyProblem</h1>
 				<p class="pt-6">
 					This description is really not my problem. Figure it out yourself. Want to see the 1000+
-					reasons others got before you? Go check the <a href="/reasons" class="text-blue-500">
+					reasons others got before you? Go check the <a
+						href={resolve('/reasons')}
+						class="text-blue-500"
+					>
 						history
 					</a> page!
 				</p>
 				<div class="pt-6">
 					<button
 						class="btn btn-primary text-neutral-100 px-12 plausible-event-name=Reason+Generations"
-						on:click={() => fetchNotMyProblem()}
+						onclick={() => fetchNotMyProblem()}
 					>
 						{#if dialogReasonLoading}
 							<span class="loading loading-spinner loading-md"></span>
@@ -85,7 +90,7 @@
 					</button>
 				</div>
 				<p class="font-mono pt-24">
-					Try out the API at <a href="/api/v1/notmyproblem" class="text-blue-500">
+					Try out the API at <a href={resolve('/api/v1/notmyproblem')} class="text-blue-500">
 						/api/v1/notmyproblem
 					</a>
 				</p>

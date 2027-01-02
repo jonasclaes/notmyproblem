@@ -1,6 +1,8 @@
-<script lang="ts" context="module">
+<script lang="ts" module>
+	import type { MenuItem } from './menu';
+
 	export type ShellContext = {
-		menuItems: { href: string; text: string }[];
+		menuItems: MenuItem[];
 		toggleDrawer: () => void;
 	};
 
@@ -8,18 +10,21 @@
 </script>
 
 <script lang="ts">
-	import { setContext } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { setContext, type Snippet } from 'svelte';
 
-	let isDrawerOpen = false;
+	let { menuItems, children }: { menuItems: MenuItem[]; children: Snippet } = $props();
 
-	export let menuItems: { href: string; text: string }[];
+	let isDrawerOpen = $state(false);
 
 	const toggleDrawer = () => {
 		isDrawerOpen = !isDrawerOpen;
 	};
 
 	setContext<ShellContext>(shellContextName, {
-		menuItems,
+		get menuItems() {
+			return menuItems;
+		},
 		toggleDrawer
 	});
 </script>
@@ -27,7 +32,7 @@
 <div class="drawer">
 	<input id="my-drawer" type="checkbox" class="drawer-toggle" bind:checked={isDrawerOpen} />
 	<div class="drawer-content">
-		<slot />
+		{@render children()}
 	</div>
 	<div class="drawer-side">
 		<label for="my-drawer" class="drawer-overlay"></label>
@@ -35,8 +40,8 @@
 			<li>
 				<p class="normal-case text-xl">NotMyProblem</p>
 			</li>
-			{#each menuItems as item}
-				<li><a href={item.href} on:click={toggleDrawer}>{item.text}</a></li>
+			{#each menuItems as item (item.href)}
+				<li><a href={resolve(item.href)} onclick={toggleDrawer}>{item.text}</a></li>
 			{/each}
 		</ul>
 	</div>
