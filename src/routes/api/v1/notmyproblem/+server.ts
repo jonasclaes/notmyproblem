@@ -1,6 +1,6 @@
-import { type RoleScopedChatInput } from '@cloudflare/workers-types';
+import { env } from 'cloudflare:workers';
 import type { RequestHandler } from './$types';
-import { notMyProblemsTable } from '$lib/server/db/schema';
+import { notMyProblemsTable } from '#lib/server/db/schema.ts';
 
 type ModelResponse = {
 	response?: string;
@@ -8,9 +8,7 @@ type ModelResponse = {
 	usage?: unknown;
 };
 
-export const GET: RequestHandler = async ({ platform, url, locals: { db } }) => {
-	if (!platform) return Response.json({ error: 'Platform is missing.' }, { status: 500 });
-
+export const GET: RequestHandler = async ({ url, locals: { db } }) => {
 	const messages: RoleScopedChatInput[] = [
 		{
 			role: 'system',
@@ -23,10 +21,9 @@ export const GET: RequestHandler = async ({ platform, url, locals: { db } }) => 
 		}
 	];
 
-	const modelResponse: ModelResponse = await platform.env.AI.run(
-		'@cf/ibm-granite/granite-4.0-h-micro',
-		{ messages }
-	);
+	const modelResponse: ModelResponse = await env.AI.run('@cf/ibm-granite/granite-4.0-h-micro', {
+		messages
+	});
 	// Models answer either with `response` or with OpenAI-style `choices`.
 	const text = modelResponse?.response ?? modelResponse?.choices?.[0]?.message?.content ?? '';
 

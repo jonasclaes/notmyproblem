@@ -1,6 +1,6 @@
 import { desc, lt } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
-import { notMyProblemsTable } from '$lib/server/db/schema';
+import { notMyProblemsTable } from '#lib/server/db/schema.ts';
 
 export const GET: RequestHandler = async ({ url, locals: { db } }) => {
 	const cursorSearchParam = url.searchParams.get('cursor');

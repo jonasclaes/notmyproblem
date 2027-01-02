@@ -1,13 +1,13 @@
 # NotMyProblem
 
-[![Deploy to Cloudflare Pages](https://img.shields.io/badge/Deploy%20to-Cloudflare%20Pages-blue)](https://developers.cloudflare.com/pages/)
+[![Deploy to Cloudflare Workers](https://img.shields.io/badge/Deploy%20to-Cloudflare%20Workers-blue)](https://developers.cloudflare.com/workers/)
 
-**NotMyProblem** is a satire website designed to humorously generate reasons why something is not your problem. Built using SvelteKit and deployed on Cloudflare Pages, the site leverages Cloudflare's D1 database and AI bindings to deliver witty and entertaining content.
+**NotMyProblem** is a satire website designed to humorously generate reasons why something is not your problem. Built using SvelteKit and deployed on Cloudflare Workers, the site leverages Cloudflare's D1 database and AI bindings to deliver witty and entertaining content.
 
 ## 🚀 Features
 
 - **SvelteKit Framework**: Powered by SvelteKit, offering a responsive and snappy user experience.
-- **Cloudflare Pages**: Hosted on Cloudflare Pages, ensuring fast and secure global delivery.
+- **Cloudflare Workers**: Hosted on Cloudflare Workers, ensuring fast and secure global delivery.
 - **Cloudflare D1**: Utilizes Cloudflare's D1 serverless database to store quotes.
 - **AI Bindings**: Integrates Cloudflare's AI bindings to craft clever and comical excuses.
 
@@ -21,7 +21,9 @@ Check out the fun at [https://notmyproblem.cloud](https://notmyproblem.cloud)
 
 Before getting started, make sure you have:
 
-- [Node.js](https://nodejs.org/) (v20.x or later)
+- [Node.js](https://nodejs.org/) (see `.node-version`)
+- [pnpm](https://pnpm.io/)
+- A Cloudflare account. Run `pnpm exec cf auth login` once, because Workers AI is always called remotely.
 
 ### Installation
 
@@ -35,34 +37,32 @@ Before getting started, make sure you have:
 2. **Install Dependencies**:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
-3. **Run the Development Server**:
+3. **Create the local database**:
 
    ```bash
-   npm run dev
+   pnpm run db:migrate --local
+   ```
+
+4. **Run the Development Server**:
+
+   ```bash
+   pnpm dev
    ```
 
    Visit [http://localhost:5173](http://localhost:5173) to see the app in action.
 
 ### Deploying
 
-1. **Build for Production**:
+The Worker is configured in `cloudflare.config.ts`. Build and deploy it with:
 
-   ```bash
-   npm run build
-   ```
+```bash
+pnpm run deploy
+```
 
-2. **Deploy to Cloudflare Pages**:
-
-   Deploy the app with:
-
-   ```bash
-   wrangler pages publish ./build
-   ```
-
-   Or set up continuous deployment via Cloudflare Pages, linked to this GitHub repository.
+Database migrations are not applied by a deploy. Apply them to the production database with `pnpm run db:migrate`.
 
 ## 🤝 Contributing
 

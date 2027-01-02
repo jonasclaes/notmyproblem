@@ -1,5 +1,5 @@
 <script lang="ts">
-	import NotMyProblemCard from '$lib/components/NotMyProblemCard.svelte';
+	import NotMyProblemCard from '#lib/components/NotMyProblemCard.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

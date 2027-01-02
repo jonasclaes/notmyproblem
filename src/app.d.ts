@@ -1,8 +1,7 @@
-import type { D1Database, Ai } from '@cloudflare/workers-types';
 import type { DrizzleD1Database } from 'drizzle-orm/d1';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema.ts';
 
-// See https://kit.svelte.dev/docs/types#app
+// See https://svelte.dev/docs/kit/types#app
 // for information about these interfaces
 declare global {
 	namespace App {
@@ -12,12 +11,6 @@ declare global {
 		}
 		// interface PageData {}
 		// interface PageState {}
-		interface Platform {
-			env: {
-				DATABASE: D1Database;
-				AI: Ai;
-			};
-		}
 	}
 }
 
