@@ -7,6 +7,7 @@ export default defineConfig({
 		compatibilityFlags: ['nodejs_compat'],
 		placement: { mode: 'smart' },
 		observability: { enabled: true },
+		domains: ['notmyproblem.cloud'],
 		workersDev: true,
 		previewUrls: true,
 		env: {
